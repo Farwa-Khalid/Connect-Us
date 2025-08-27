@@ -1,0 +1,653 @@
+
+<head>
+    <title>Connect Us</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/css/feed.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col">
+    <header class="sticky top-0 bg-opacity-90 backdrop-blur-md bg-[var(--background-dark)] shadow-lg z-50">
+        <nav class="container mx-auto p-4 flex items-center justify-between">
+
+            <div class="flex items-center space-x-3">
+                <a href="#" id="backBtn" class="p-2 rounded-full transition-transform duration-300 hover:scale-110 text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+    </a>
+                <a href="#" class="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
+                    <svg class="w-8 h-8 rounded-full shadow-md" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" rx="50" fill="url(#gradient-fill)"/>
+                        <path d="M50 20L50 80M65 35L35 65" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="gradient-fill" x1="0" y1="50" x2="100" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#4A90E2"/>
+                                <stop offset="1" stop-color="#50E3C2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1 class="text-2xl font-bold gradient-text">Connect Us</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2">
+                <input type="text" id="search-input" placeholder="Search users..." class="p-2 rounded-full bg-transparent border border-[var(--border-color)] placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all duration-300">
+                <button id="search-btn" class="p-2 rounded-full bg-[var(--primary-color)] text-[var(--background-dark)] transition-transform duration-200 hover:scale-110">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="#"  onclick="showSection(event, 'feed-content')" class="nav-link active">Feed</a>
+                <a href="#" onclick="showSection(event, 'profile-content')" class="nav-link">Profile</a>
+                <a href="#" onclick="showSection(event, 'settings-content')" class="nav-link">Settings</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button  id="notification-btn" class="p-2 rounded-full transition-colors duration-200 hover:bg-[var(--border-color)] focus:outline-none">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v2a3 3 0 11-6 0v-2m6 0H9"></path>
+                    </svg>
+                </button>
+                <div id="notification-dropdown" class="absolute hidden bg-white shadow-md rounded-lg mt-2 right-0 w-64 p-4 z-10">
+                   </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto mt-6 p-4 flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-6 flex-grow">
+
+        <div id="feed-content" class="w-full lg:w-2/3 space-y-6">
+            <h2 class="text-2xl font-bold mb-4">Feed</h2>
+            <form action="/post" method="POST" enctype="multipart/form-data" class="bg-[var(--card-background)] rounded-xl p-4 shadow-lg border border-[var(--border-color)]">
+                <div class="flex items-center space-x-4">
+                    <img src="<%= user.profile_pic %>" alt="Your Profile" class="w-12 h-12 rounded-full">
+                    <input type="text" name="content" placeholder="What's on your mind?" class="flex-grow p-3 rounded-full bg-transparent border border-[var(--border-color)] placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all duration-300">
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <label for="post-image-upload-feed" class="cursor-pointer flex items-center space-x-2 text-gray-400 transition-colors duration-200 hover:text-[var(--primary-color)]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 18h8a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-sm font-semibold">Add Photo</span>
+                    </label>
+                    <input type="file" name="postImage" id="post-image-upload-feed" class="hidden" accept="image/*">
+                    <button type="submit" class="bg-gradient-to-r from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--background-dark)] font-bold py-2 px-6 rounded-full shadow-lg transition-transform duration-200 hover:scale-105">Post</button>
+                </div>
+            </form>
+
+            <% posts.forEach(post => { %>
+                <div class="bg-[var(--card-background)] rounded-xl p-4 shadow-lg">
+
+                    <div class="flex items-center mb-3">
+                        <img src="<%= post.profile_pic || '/path/to/default-avatar.jpg' %>" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h3 class="font-bold"><%= post.username %></h3>
+                            <p class="text-sm text-gray-500">
+                                <%= post.created_at ? post.created_at.toLocaleString() : '' %>
+                            </p>
+                        </div>
+                    </div>
+
+                    <p><%= post.content %></p>
+                    <% if (post.image_url) { %>
+                        <img src="<%= post.image_url %>" alt="Post Image" class="rounded-lg mt-2">
+                    <% } %>
+
+                    <div class="mt-4 flex items-center space-x-4 text-gray-400">
+                        <button class=" like-btn flex items-center space-x-1 transition-colors duration-200 hover:text-[var(--primary-color)]" data-post-id="<%= post.id %>">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span class="like-count"><%= post.likes || 0 %> Likes</span>
+                        </button>
+
+                        <button class=" comment-btn flex items-center space-x-1 transition-colors duration-200 hover:text-[var(--primary-color)]" data-post-id="<%= post.id %>">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                            <span class="comment-count"><%= post.comments_count || 0 %> Comments</span>
+                        </button>
+                    </div>
+                    <div id="comments-section-<%= post.id %>" class="hidden mt-3 space-y-3">
+                        <div id="comments-container-<%= post.id %>" class="space-y-3"></div>
+                        <div class="flex items-center space-x-2">
+                            <input id="comment-input-<%= post.id %>" type="text" class="flex-grow p-2 rounded-md bg-transparent border border-[var(--border-color)] placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]" placeholder="Write a comment...">
+                            <button type="button" class="send-comment bg-[var(--primary-color)] text-white px-3 py-2 rounded-md" data-post-id="<%= post.id %>">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+        <div id="profile-content" class="w-full hidden-section">
+            <h2 class="text-2xl font-bold mb-4">Profile</h2>
+            
+            <form id="profile-edit-form" action="/profile/update" method="post" enctype="multipart/form-data">
+                <div id="profile-card" class="bg-[var(--card-background)] rounded-xl p-8 text-center shadow-lg border border-[var(--border-color)]">
+                    
+                    <div class="profile-pic-container">
+                        <img src="https://placehold.co/150x150/50E3C2/ffffff?text=U"  id="display-profile-pic" class="w-full h-full rounded-full shadow-lg object-cover display-field">
+
+                        <div class="editable-field hidden">
+                            <label for="profile-pic-upload">
+                                <div class="edit-overlay">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                    </svg>
+                                </div>
+                                <input type="file" id="profile-pic-upload" name="profile_pic_upload" class="hidden" accept="image/*">
+                            </label>
+                        </div>
+                    </div>
+
+                    <h2 id="display-username" class="display-field display-field-text text-3xl font-bold">Your Name</h2>
+                    <p id="display-handle" class="display-field display-field-text text-gray-400 text-lg">@your_username</p>
+                    <p id="display-bio" class="display-field display-field-text mt-2 text-gray-300 max-w-xl mx-auto"> "A brief bio about you."</p>
+
+                    <input id="edit-username" name="username" class="editable-field hidden text-3xl font-bold bg-transparent border-b-2 border-b-[var(--primary-color)] text-center focus:outline-none" placeholder="Enter a new username" >
+                    <input id="edit-handle" name="handle" class="editable-field hidden text-gray-400 text-lg bg-transparent border-b-2 border-b-[var(--primary-color)] text-center focus:outline-none" placeholder="Enter a new handle">
+                    <textarea id="edit-bio" name="bio" class="editable-field hidden mt-2 w-full p-2 bg-transparent border-2 border-[var(--primary-color)] rounded-md text-white focus:outline-none" rows="3" placeholder="Write a new bio"></textarea>
+
+                    <div class="mt-4 flex justify-center space-x-6 text-gray-400">
+                        <div><p class="font-bold text-white post-count"><%= user.post_count %></p><p class="text-sm">Posts</p></div>
+                        <div><p class="font-bold text-white followers-count"><%= user.followers_count %></p><p class="text-sm">Followers</p></div>
+                        <div><p class="font-bold text-white following-count"><%= user.following_count %></p><p class="text-sm">Following</p></div>
+                    </div>
+
+                    <% if (isOwner) { %>
+                    <button type="button" id="edit-profile-btn" class="mt-6 bg-[var(--primary-color)] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform duration-200 hover:scale-105">
+                        Edit Profile
+                    </button>
+                    <% } else { %>
+                    <button type="button" id="follow-btn" data-user-id="<%= user.id %>" data-following="<%= isFollowing %>" class="mt-6 bg-[var(--primary-color)] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform duration-200 hover:scale-105">
+                        <%= isFollowing ? "Following" : "Follow" %>
+                    </button>
+                    <% } %>
+                </div>
+            </form>
+            
+            <div id="posts-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1 md:gap-4 mt-8">
+                </div>
+        </div>
+
+        <div id="settings-content" class="w-full hidden-section">
+            <h2 class="text-2xl font-bold mb-4">Settings</h2>
+            <div class="bg-[var(--card-background)] rounded-xl p-8 text-center shadow-lg border border-[var(--border-color)]">
+                <h3 class="text-xl font-semibold mb-4">Account Settings</h3>
+                <p>Manage your account preferences and privacy settings here.</p>
+            </div>
+        </div>
+    </main>
+    
+   <script>
+// JS logic for navigation
+document.getElementById("backBtn").addEventListener("click", function() {
+    // Get current page path
+    const currentPath = window.location.pathname;
+    if(currentPath === "/feed"){
+         window.location.href = "/welcome";
+    }
+});
+
+//js frontend part for likes
+    document.addEventListener("DOMContentLoaded", () => {
+        // Likes
+        document.querySelectorAll(".like-btn").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const postId = btn.dataset.postId;
+                const res = await fetch(`/like/${postId}`, { method: "POST", credentials: "same-origin" });
+                const data = await res.json();
+                if (data.likes !== undefined) {
+                    btn.querySelector(".like-count").textContent = `${data.likes} Likes`;
+                }
+            });
+        });
+// js frontend part for  comments panel
+        document.querySelectorAll(".comment-btn").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const postId = btn.dataset.postId;
+                const section = document.getElementById(`comments-section-${postId}`);
+                section.classList.toggle("hidden");
+                if (!section.classList.contains("hidden")) {
+                    await loadComments(postId);
+                }
+            });
+        });
+        // Send comment buttons
+        document.querySelectorAll(".send-comment").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const postId = btn.dataset.postId;
+                await submitComment(postId);
+            });
+        });
+    });
+
+    async function loadComments(postId) {
+        const container = document.getElementById(`comments-container-${postId}`);
+        container.innerHTML = '<p class="text-center text-gray-400">Loading comments...</p>';
+        try {
+            const res = await fetch(`/comments/${postId}`, { credentials: "same-origin" });
+            const comments = await res.json();
+            container.innerHTML = "";
+            if (!comments.length) {
+                container.innerHTML = '<p class="text-center text-gray-400 text-sm">No comments yet. Be the first!</p>';
+                return;
+            }
+            comments.forEach(c => {
+                const div = document.createElement("div");
+                div.className = "flex items-start space-x-2";
+                div.innerHTML = `
+                    <img src="https://placehold.co/32x32" alt="${c.username}" class="w-8 h-8 rounded-full">
+                    <div class="bg-[var(--background-light)] rounded-xl p-3 flex-grow">
+                        <p class="font-semibold text-sm">${c.username}</p>
+                        <p class="text-sm">${c.content}</p>
+                    </div>`;
+                container.appendChild(div);
+            });
+        } catch (e) {
+            console.error(e);
+            container.innerHTML = '<p class="text-center text-red-500">Failed to load comments.</p>';
+        }
+    }
+    async function submitComment(postId) {
+        const input = document.getElementById(`comment-input-${postId}`);
+        const text = input.value.trim();
+        if (!text) return;
+
+        const res = await fetch(`/comment/${postId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ text })
+        });
+
+        const data = await res.json();
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        // update count
+        const btn = document.querySelector(`.comment-btn[data-post-id="${postId}"] .comment-count`);
+        if (btn) btn.textContent = `${data.comments_count} Comments`;
+
+        input.value = "";
+        await loadComments(postId);
+    }
+
+    //js part for profile part
+    const serverData = {
+        username: "<%= user.username %>",
+        handle: "<%= user.handle || '' %>",
+        bio: "<%= user.bio %>",
+        profile_pic: "<%= user.profile_pic %>"
+    };
+
+    const userData = serverData;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateProfileDisplay();
+        document.getElementById("profile-edit-form").addEventListener("submit", e => e.preventDefault());
+        document.getElementById("profile-pic-upload").addEventListener("change", previewProfilePic);
+
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+if (searchInput) {
+        // Add a new event listener for the search input
+        searchInput.addEventListener('input', () => {
+            // Check if the search input is empty
+            if (searchInput.value.trim() === '') {
+                // When the search bar is empty, restore the user's own profile
+                restoreOwnProfile();
+            }
+        });
+    }
+
+        if (searchBtn && searchInput) {
+            searchBtn.addEventListener('click', async () => {
+                const username = searchInput.value.trim();
+                if (username) {
+                    try {
+                        const response = await fetch(`/search/user?username=${encodeURIComponent(username)}`);
+                        const searchData = await response.json();
+
+                        if (response.ok) {
+                            if (searchData.found) {
+                                // ✅ UPDATE: Use the accurate post count from the API
+                                searchData.user.post_count = searchData.postCount;
+
+                                // Display the profile header
+                                displayUserProfile(searchData.user, searchData.isOwner, searchData.isFollowing);
+
+                                // ✅ NEW: Call the function to display the posts
+                                displayUserPosts(searchData.posts);
+
+                                // Switch to the profile view
+                                showSection(null, 'profile-content');
+                            } else {
+                                alert('User not found.');
+                                restoreOwnProfile();
+                            }
+                        } else {
+                            alert(searchData.message || 'Error searching for user.');
+                            restoreOwnProfile();
+                        }
+
+                    } catch (error) {
+                        console.error('Search failed:', error);
+                        alert('An error occurred while searching.');
+                        restoreOwnProfile();
+                    }
+                }
+            });
+        }
+
+//restore after search finish
+function restoreOwnProfile() {
+    const loggedInUser = {
+        username: "<%= user.username %>",
+        handle: "<%= user.handle || '' %>",
+        bio: "<%= user.bio %>",
+        profile_pic: "<%= user.profile_pic %>",
+        post_count: "<%= user.post_count %>", 
+        followers_count: "<%= user.followers_count %>",
+        following_count: "<%= user.following_count %>"
+    };
+
+    const allPosts = <%- JSON.stringify(posts) %> ;
+
+    // Filter posts to show only those belonging to the logged-in user
+    const myPosts = allPosts.filter(post => String(post.user_id) === String("<%= user.id %>"));
+
+    // Display the logged-in user's data
+    displayUserProfile(loggedInUser, true, false); 
+    
+    // Display only the logged-in user's posts
+    displayUserPosts(myPosts); 
+    
+    // Switch to the profile view
+    showSection(null, 'profile-content');
+}
+       
+//js part for follow button 
+document.addEventListener('click', async (event) => {
+            const btn = event.target?.closest('#follow-btn');
+            if (!btn) return;
+
+            const followedUserId = btn.dataset.userId;
+            const currentlyFollowing = btn.dataset.following === 'true';
+            const followersEl = document.querySelector('#profile-content .followers-count');
+            
+            const n = (el) => el ? parseInt((el.textContent || '0').replace(/\D+/g, ''), 10) || 0 : 0;
+            const delta = currentlyFollowing ? -1 : 1;
+            if (followersEl) followersEl.textContent = String(n(followersEl) + delta);
+            
+            btn.disabled = true;
+            btn.textContent = currentlyFollowing ? 'Follow' : 'Following';
+            btn.dataset.following = !currentlyFollowing;
+
+            try {
+                const res = await fetch(`/follow/${followedUserId}`, {
+                    method: currentlyFollowing ? 'DELETE' : 'POST',
+                    credentials: 'include',
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Failed to update follow state.');
+                }
+                if (followersEl && data.followerCount != null) {
+                    followersEl.textContent = String(data.followerCount);
+                }
+            } catch (err) {
+                if (followersEl) followersEl.textContent = String(n(followersEl) - delta);
+                btn.textContent = currentlyFollowing ? 'Following' : 'Follow';
+                btn.dataset.following = currentlyFollowing;
+                alert(err.message || 'An error occurred while updating follow.');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    });
+
+
+    function displayUserProfile(user, isOwner = false, isFollowing = false) {
+    document.getElementById("display-username").textContent = user.username || "No username";
+    document.getElementById("display-handle").textContent = user.handle ? "@" + user.handle : "";
+    document.getElementById("display-bio").textContent = user.bio || "No bio available.";
+    document.getElementById("display-profile-pic").src = user.profile_pic || "https://placehold.co/150x150";
+
+    const postElement = document.querySelector(".post-count");
+    const followersElement = document.querySelector(".followers-count");
+    const followingElement = document.querySelector(".following-count");
+
+    if (postElement) postElement.textContent = user.post_count ?? 0;
+    if (followersElement) followersElement.textContent = user.followers_count ?? 0;
+    if (followingElement) followingElement.textContent = user.following_count ?? 0;
+    
+    const profileCard = document.getElementById("profile-card");
+    const editBtn = document.getElementById("edit-profile-btn");
+    let followBtn = document.getElementById("follow-btn");
+
+    // Remove old buttons to prevent duplicates
+    if (editBtn) editBtn.remove();
+    if (followBtn) followBtn.remove();
+    
+    // Create a new button and append it with the correct classes
+    if (isOwner) {
+        const newEditBtn = document.createElement("button");
+        newEditBtn.id = "edit-profile-btn";
+        newEditBtn.type = "button"; // Add a type
+        newEditBtn.textContent = "Edit Profile";
+        // Apply the same classes from your HTML to ensure centering
+        newEditBtn.className = "mt-6 bg-[var(--primary-color)] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform duration-200 hover:scale-105";
+        
+        profileCard.appendChild(newEditBtn);
+    } else {
+        const newFollowBtn = document.createElement("button");
+        newFollowBtn.id = "follow-btn";
+        newFollowBtn.type = "button"; // Add a type
+        newFollowBtn.dataset.userId = user.id;
+        newFollowBtn.dataset.following = String(!!isFollowing);
+        newFollowBtn.textContent = isFollowing ? "Following" : "Follow";
+        newFollowBtn.className = "mt-6 bg-[var(--primary-color)] text-white font-bold py-2 px-6 rounded-full shadow-lg transition-transform duration-200 hover:scale-105";
+        profileCard.appendChild(newFollowBtn);
+    }
+}
+
+    // ✅ NEW: Function to render posts into the posts-container
+    function displayUserPosts(posts) {
+        const postsContainer = document.getElementById("posts-container");
+        postsContainer.innerHTML = ""; // Clear any previous posts
+
+        if (!posts || posts.length === 0) {
+            postsContainer.innerHTML = `<p class="text-white col-span-3 text-center">This user has no posts yet.</p>`;
+            return;
+        }
+
+        posts.forEach(post => {
+            const postElement = document.createElement("div");
+            postElement.classList.add("w-full", "aspect-square", "bg-gray-800", "rounded", "overflow-hidden", "relative", "group");
+
+            const contentOverlay = `
+                <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <p class="text-white text-sm text-center">${post.content || ''}</p>
+                </div>`;
+
+            if (post.image_url) {
+                postElement.innerHTML = `
+                    <img src="${post.image_url}" alt="Post image" class="w-full h-full object-cover">
+                    ${contentOverlay}`;
+            } else {
+                postElement.innerHTML = `
+                    <div class="p-4 text-white text-sm flex items-center justify-center h-full">
+                        <p class="text-center">${post.content}</p>
+                    </div>`;
+            }
+            
+            postsContainer.appendChild(postElement);
+        });
+    }
+
+    function updateProfileDisplay() {
+        const postProfilePic = document.querySelector("#feed-content img");
+        if (postProfilePic && userData.profile_pic) {
+            postProfilePic.src = userData.profile_pic;
+        }
+        document.getElementById("display-username").textContent = userData.username;
+        document.getElementById("display-handle").textContent = "@" + userData.handle;
+        document.getElementById("display-bio").textContent = userData.bio || "A brief bio about you.";
+        if (userData.profile_pic) {
+            document.getElementById("display-profile-pic").src = userData.profile_pic;
+        }
+        document.querySelectorAll(".display-field").forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll(".editable-field").forEach(el => el.classList.add('hidden'));
+    }
+
+    function showEditFields() {
+        document.getElementById("edit-username").value = userData.username;
+        document.getElementById("edit-handle").value = userData.handle;
+        document.getElementById("edit-bio").value = userData.bio;
+        document.querySelectorAll(".display-field").forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll(".editable-field").forEach(el => el.classList.remove('hidden'));
+    }
+
+    const editBtn = document.getElementById("edit-profile-btn");
+    if(editBtn) {
+        editBtn.dataset.editing = "false";
+        editBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (editBtn.dataset.editing === "true") {
+                saveProfileChanges();
+            } else {
+                showEditFields();
+                editBtn.textContent = "Save Profile";
+                editBtn.dataset.editing = "true";
+            }
+        });
+    }
+
+    async function saveProfileChanges() {
+        const form = document.getElementById("profile-edit-form");
+        if (!form) return;
+        const formData = new FormData(form);
+        try {
+            const res = await fetch("/profile/update", { method: "POST", body: formData });
+            const data = await res.json();
+            if (data.success) {
+                userData.username = data.user.username;
+                userData.handle = data.user.handle;
+                userData.bio = data.user.bio;
+                if (data.user.profile_pic) {
+                    userData.profile_pic = data.user.profile_pic;
+                }
+                updateProfileDisplay();
+                const editBtn = document.getElementById("edit-profile-btn");
+                if(editBtn) {
+                    editBtn.textContent = "Edit Profile";
+                    editBtn.dataset.editing = "false";
+                }
+            } else {
+                alert(data.message || "Failed to update profile");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Error saving profile");
+        }
+    }
+
+    function showSection(event, sectionId) {
+        if (event) event.preventDefault();
+        const sections = document.querySelectorAll('#feed-content, #profile-content, #settings-content');
+        sections.forEach(sec => sec.classList.add('hidden-section'));
+        document.getElementById(sectionId).classList.remove('hidden-section');
+        
+        // ✅ UPDATE: Clear old search posts when changing sections
+        const postsContainer = document.getElementById('posts-container');
+        if (sectionId !== 'profile-content' && postsContainer) {
+            postsContainer.innerHTML = '';
+        }
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        if (navLinks) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+    }
+
+    function previewProfilePic(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById("display-profile-pic").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+// //js part for notification
+//     document.addEventListener('DOMContentLoaded', () => {
+//     const notificationBtn = document.getElementById('notification-btn');
+//     const notificationDropdown = document.getElementById('notification-dropdown');
+
+//     notificationBtn.addEventListener('click', async () => {
+//         // Toggle the visibility of the dropdown
+//         notificationDropdown.classList.toggle('hidden');
+
+//         // If the dropdown is visible, fetch and display notifications
+//         if (!notificationDropdown.classList.contains('hidden')) {
+//             await fetchAndDisplayNotifications();
+//         }
+//     });
+
+//     // Optional: Hide dropdown when clicking outside
+//     document.addEventListener('click', (event) => {
+//         if (!notificationBtn.contains(event.target) && !notificationDropdown.contains(event.target)) {
+//             notificationDropdown.classList.add('hidden');
+//         }
+//     });
+// });
+
+// async function fetchAndDisplayNotifications() {
+//     const notificationDropdown = document.getElementById('notification-dropdown');
+//     notificationDropdown.innerHTML = '<p>Loading notifications...</p>'; 
+
+//     try {
+//         const response = await fetch('/api/notifications'); 
+//         const notifications = await response.json();
+        
+//         notificationDropdown.innerHTML = ''; 
+        
+//         if (notifications.length > 0) {
+//             notifications.forEach(notification => {
+//                 const notifItem = document.createElement('div');
+//                 notifItem.className = 'p-2 border-b border-gray-200 last:border-b-0';
+                
+//                 let message = '';
+//                 // Dynamically create the message based on the notification type
+//                 if (notification.type === 'follow') {
+//                     message = `${notification.actor_username} is now following you.`;
+//                 } else if (notification.type === 'like') {
+//                     message = `${notification.actor_username} liked your post.`;
+//                 }
+                
+//                 notifItem.textContent = message;
+//                 notificationDropdown.appendChild(notifItem);
+//             });
+//         } else {
+//             notificationDropdown.innerHTML = '<p>No new notifications.</p>';
+//         }
+//     } catch (error) {
+//         console.error('Failed to fetch notifications:', error);
+//         notificationDropdown.innerHTML = '<p>Error loading notifications.</p>';
+//     }
+// }
+   </script>
+</body>
